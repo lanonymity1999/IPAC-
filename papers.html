@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>论文发表 | IPAC团队</title>
+  <!-- Font Awesome 6 (免费) & Google Font Inter -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      color: #1e2b3c;
+      background-color: #ffffff;
+    }
+
+    /* 颜色变量 — 科大蓝 + 金 */
+    :root {
+      --hkust-blue: #003366;      /* 深蓝主色 */
+      --hkust-gold: #feb81c;      /* 金色 */
+      --hkust-gold-light: #ffe28c;
+      --hkust-gray-light: #f5f7fa;
+      --hkust-dark: #0a1a2b;
+      --text-dark: #1e2b3c;
+      --text-light: #f0f4fa;
+      --shadow-sm: 0 10px 30px -10px rgba(0, 40, 80, 0.15);
+      --border-radius-card: 20px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 导航栏 */
+    .header {
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0,51,102,0.1);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 16px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .logo-icon {
+      background-color: var(--hkust-blue);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 6px 12px rgba(0,51,102,0.2);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-main {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--hkust-blue);
+      line-height: 1.2;
+    }
+
+    .logo-sub {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #3a5670;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+      color: #1e2b3c;
+    }
+
+    .nav-links a {
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: var(--hkust-gold);
+      color: var(--hkust-blue);
+    }
+
+    /* 移动端适应 */
+    @media (max-width: 700px) {
+      .header-content {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+      }
+    }
+
+    /* 通用标题 */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--hkust-blue);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: #4d6275;
+      margin-bottom: 50px;
+      font-size: 1.1rem;
+    }
+
+    /* 页脚 */
+    .footer {
+      background: #0f1f2f;
+      color: #cbd5e0;
+      padding: 60px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-col h5 {
+      color: white;
+      font-weight: 600;
+      margin-bottom: 24px;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 14px;
+    }
+
+    .footer-col a {
+      color: #b0c4de;
+      transition: 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--hkust-gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1f3345;
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .social-links a {
+      color: #a0b8d0;
+      font-size: 1.4rem;
+    }
+
+    .social-links a:hover {
+      color: var(--hkust-gold);
+    }
+
+    /* 一些工具 */
+    .text-gold {
+      color: var(--hkust-gold);
+    }
+
+    .mt-2 { margin-top: 8px; }
+    .mb-5 { margin-bottom: 20px; }
+
+    /* 荣誉徽标 (中文) */
+    .chinese-badge {
+      font-size: 1rem;
+      background: rgba(255,255,255,0.1);
+      padding: 4px 14px;
+      border-radius: 60px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo">
+        <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+        <div class="logo-text">
+          <span class="logo-main">IPAC</span>
+          <span class="logo-sub">能源环境与气候变化研究团队</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="ipac.html#about">关于</a>
+        <a href="ipac.html#research">研究</a>
+        <a href="ipac.html#projects">项目</a>
+        <a href="papers.html">论文</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 论文发表 -->
+  <section id="papers" class="papers-section" style="padding: 80px 0; background-color: white;">
+    <div class="container">
+      <h2 class="section-title">论文发表</h2>
+      <p class="section-sub">IPAC团队近年来的学术成果</p>
+      <div class="papers-list" style="max-width: 900px; margin: 0 auto;">
+        <ol style="list-style-type: none; padding-left: 0;">
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Kejun Jiang, Sha Chen, Chenmin He, Jia Liu, Sun Kuo, Li Hong, Zhu Songli, Xiang Pianpian (2019) Energy Transition, CO2 Mitigation and Air Pollutant Emission Reduction: Scenario Analysis from IPAC Model, Natural Hazards, 99, pages1277–1293, <a href="https://doi.org/10.1007/s11069-019-03796-w" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">doi:10.1007/s11069-019-03796-w</a></div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Jiang Kejun, He Chenmin, Qu Chenfei, Dai Chunyan, Zhang Yifei, Chen Sha (2019) Are China’s Nationally Determined Contributions (NDCs) so bad? Science Bulletin 64(6), <a href="https://doi.org/10.1016/j.scib.2019.01.005" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">DOI: 10.1016/j.scib.2019.01.005</a></div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Dan Tong, Guannan Geng, Kejun Jiang, Jing Cheng, Yixuan Zheng, Chaopeng Hong, Liu Yan, Yuxuan Zhang, Xiaoting Chen, Yu Bod, Yu Lei, Qiang Zhang, Kebin He (2019) Energy and emission pathways towards PM2.5 air quality attainment in the Beijing-Tianjin-Hebei region by 2030, Science of the Total Environment, 692, 361–370</div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Brigitte Knopf, Jiang Kejun (2018) Germany and China take the lead, Science 03 Nov 2017:Vol. 358, Issue 6363, pp. 569, <a href="https://doi.org/10.1126/science.aar2525" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">DOI: 10.1126/science.aar2525</a></div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Ke-Jun Jiang (2018) 1.5 °C target: Not a hopeless imagination，Advances in Climate Change Research，Volume 9, Issue 2, Pages 93-94</div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Jiang Kejun (2018) Technological Progress in Developing Renewable Energies, Australian Economic Review, Volume50, Issue4, December 2017, <a href="https://doi.org/10.1111/1467-8462.12250" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">https://doi.org/10.1111/1467-8462.12250</a></div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Kejun Jiang, Chenmin He, Xiangyang Xu, Weiyi Jiang, Pianpian Xiang, Hong Li, Jia Liu，Transition scenarios of power generation in China under global 2℃ and 1.5℃ targets[J]. Global Energy Interconnection, 2018, 1(04):79-88.</div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">He, Chenmin, Kejun Jiang, Sha Chen, Weiyi Jiang, and Jia Liu. 2018. "Zero CO2 emissions for an ultra-large city by 2050: case study for Beijing." Current Opinion in Environmental Sustainability. Volume 36, February 2019, Pages 141-155, <a href="https://doi.org/10.1016/j.cosust.2018.10.006" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">doi: 10.1016/j.cosust.2018.10.006</a></div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Jiang, Kejun, Chenmin He, Hanchen Dai, Jia Liu, and Xiangyang Xu. 2018. "Emission Scenario Analysis for China under the Global 1.5℃ Target." Carbon Management. <a href="https://doi.org/10.1080/17583004.2018.1477835" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">doi: https://doi.org/10.1080/17583004.2018.1477835</a></div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">姜克隽. IPCC 1.5℃特别报告发布,温室气体减排新时代的标志[J]. 气候变化研究进展, 2018, 14(6): 640-642.</div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Zhao, Guangling; Chen, Sha; Guerrero, Josep M.; Jiang, Kejun (2017) Energy modelling towards low carbon development of Beijing in 2030, Energy, 2017, Jan.</div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">姜克隽，北京市能源和大气雾霾相关污染物排放情景解析[J]. 环境影响评价, 2017(4). <a href="https://doi.org/10.14068/j.ceia.2017.04.004" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">10.14068/j.ceia.2017.04.004</a></div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Ke-Jun Jiang, Tamura Kentaro, Hanaoka Tatsuya (2017) Can We Go Beyond INDCs: Analysis of a Future Mitigation Possibility in China, Japan, EU and the US，Advances in Climate Change Research，May 2017，<a href="https://doi.org/10.1016/j.accre.2017.05.005" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">https://doi.org/10.1016/j.accre.2017.05.005</a></div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Ke-Jun Jiang,  Xing Zhuang, Chen-Min He, Jia Liu, Xiang-Yang Xu, Sha Chen (2016) China's low-carbon investment pathway under the 2 °C scenario，Advances in Climate Change Research，Volume 7, Issue 4, December 2016, Pages 229–234，<a href="https://doi.org/10.1016/j.accre.2016.12.004" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">https://doi.org/10.1016/j.accre.2016.12.004</a></div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Steven J. Smith, Leon E. Clarke, James A Edmonds, Jiang Kejun, Elmar Kriegler, Toshihiko Masui, Keywan Riahi, Priyadarshi R. Shukla, Massimo Tavoni, Detlef P. van Vuuren, John P. Weyant (2015) Long history of IAM comparisons , Nature Climate Change 5, 391(2015)<a href="https://doi.org/10.1038/nclimate2576" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">doi:10.1038/nclimate2576</a></div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">姜克隽，贺晨旻，庄幸，刘嘉，高霁，... 我国能源活动CO_2排放在2020—2022年之间达到峰值情景和可行性研究, 《气候变化研究进展》, 2016, 12(3):167-171</div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">姜克隽，贺晨旻 我国需要尽快推进碳定价，《开放导报》, 2016(3):28-31</div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Jiang Kejun (2014) Secure low-carbon development in China, Carbon Management, 04/2014; 3(4):333-335. <a href="https://doi.org/10.4155/cmt.12.42" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">DOI:10.4155/cmt.12.42</a></div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Kejun Jiang, Xing Zhuang, Ren Miao, He Chenmin (2013) China’s Role in Attaining the Global 2 Target, Climate Policy, Vol.13, No.S01, S55-S69, <a href="http://dx.doi.org/10.1080/14693062.2012.746070" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">http://dx.doi.org/10.1080/14693062.2012.746070</a></div>
+          </li>
+          <li style="margin-bottom: 24px; padding-left: 0;">
+            <div style="font-weight: 500; color: var(--hkust-blue); margin-bottom: 4px;">Jiang K J , Zhuang X , Miao R , et al. China’s Energy and Technology Development to Support Global 2 Degree Target[J]. Advanced Materials Research, 2012, 524-527:2496-2504. <a href="https://doi.org/10.4028/www.scientific.net/AMR.524-527.2496" target="_blank" style="color: var(--hkust-blue); text-decoration: underline;">https://doi.org/10.4028/www.scientific.net/AMR.524-527.2496</a></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h5>关于IPAC</h5>
+          <ul>
+            <li><a href="ipac.html#about">团队介绍</a></li>
+            <li><a href="ipac.html#research">研究方向</a></li>
+            <li><a href="ipac.html#projects">科研项目</a></li>
+            <li><a href="papers.html">学术成果</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>研究领域</h5>
+          <ul>
+            <li><a href="ipac.html#research">能源转型</a></li>
+            <li><a href="ipac.html#research">气候变化政策</a></li>
+            <li><a href="ipac.html#research">模型分析</a></li>
+            <li><a href="ipac.html#research">低碳发展</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>项目合作</h5>
+          <ul>
+            <li><a href="#">国际合作</a></li>
+            <li><a href="#">政府咨询</a></li>
+            <li><a href="#">企业合作</a></li>
+            <li><a href="#">学术交流</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>联系我们</h5>
+          <ul>
+            <li><a href="mailto:contact@ipac-research.org">电子邮件</a></li>
+            <li><a href="#">地址信息</a></li>
+            <li><a href="#">加入我们</a></li>
+            <li><a href="#">访问学者</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2025 IPAC 研究团队 | 能源环境与气候变化研究</div>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
